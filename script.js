@@ -24,15 +24,20 @@
       open(0);
     }
 
-    // Animation nur beim ersten Besuch: danach (z. B. über „Zurück zum Start“) gleich den Endzustand zeigen
+    // Animation immer, wenn man neu auf die Seite kommt (Link, Adresse, Neu laden).
+    // Nur wer von einer eigenen Unterseite zurückkommt (z. B. „Zurück zum Start“), sieht gleich den Endzustand.
     var seen = false;
-    try { seen = sessionStorage.getItem('punktlandung-intro') === '1'; } catch (e) {}
+    try {
+      var nav = performance.getEntriesByType('navigation')[0];
+      var reload = nav && nav.type === 'reload';
+      var ref = document.referrer ? new URL(document.referrer) : null;
+      seen = !reload && !!ref && ref.origin === location.origin && ref.href !== location.href;
+    } catch (e) {}
 
     if (reduce || seen) {
       intro.classList.add('instant', 'landed', 'opened');
       opened = true;
     } else {
-      try { sessionStorage.setItem('punktlandung-intro', '1'); } catch (e) {}
       dot.addEventListener('animationend', function () { open(1200); });
       setTimeout(function () { open(0); }, 4600); // Fallback
       dot.addEventListener('click', skip);
