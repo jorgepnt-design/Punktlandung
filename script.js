@@ -24,8 +24,15 @@
       open(0);
     }
 
-    if (reduce) { intro.classList.add('landed', 'opened'); opened = true; }
-    else {
+    // Animation nur beim ersten Besuch: danach (z. B. über „Zurück zum Start“) gleich den Endzustand zeigen
+    var seen = false;
+    try { seen = sessionStorage.getItem('punktlandung-intro') === '1'; } catch (e) {}
+
+    if (reduce || seen) {
+      intro.classList.add('instant', 'landed', 'opened');
+      opened = true;
+    } else {
+      try { sessionStorage.setItem('punktlandung-intro', '1'); } catch (e) {}
       dot.addEventListener('animationend', function () { open(1200); });
       setTimeout(function () { open(0); }, 4600); // Fallback
       dot.addEventListener('click', skip);
