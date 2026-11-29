@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <main class="sub">
@@ -15,11 +15,11 @@
     <h1>Du bist</h1>
     <p class="lead">Teil der</p>
     <div class="segmented" role="tablist" aria-label="Du bist" style="--cols: 3">
-        <button type="button" role="tab" id="tab-wirtschaft" data-key="wirtschaft" aria-selected="false" aria-controls="panel-wirtschaft" tabindex="-1">Wirtschaft</button>
-        <button type="button" role="tab" id="tab-wissenschaft" data-key="wissenschaft" aria-selected="false" aria-controls="panel-wissenschaft" tabindex="-1">Wissenschaft</button>
-        <button type="button" role="tab" id="tab-verwaltung" data-key="verwaltung" aria-selected="false" aria-controls="panel-verwaltung" tabindex="-1">Verwaltung</button>
+        <button type="button" role="tab" id="tab-wirtschaft" data-key="wirtschaft" style="--c: #BFDCD5" aria-selected="false" aria-controls="panel-wirtschaft" tabindex="-1">Wirtschaft</button>
+        <button type="button" role="tab" id="tab-wissenschaft" data-key="wissenschaft" style="--c: #C7D8EF" aria-selected="false" aria-controls="panel-wissenschaft" tabindex="-1">Wissenschaft</button>
+        <button type="button" role="tab" id="tab-verwaltung" data-key="verwaltung" style="--c: #E7C9B9" aria-selected="false" aria-controls="panel-verwaltung" tabindex="-1">Verwaltung</button>
     </div>
-      <section class="tabpanel" id="panel-wirtschaft" role="tabpanel" aria-labelledby="tab-wirtschaft" hidden>
+      <section class="tabpanel" id="panel-wirtschaft" style="--c-soft: #D6E9E5" role="tabpanel" aria-labelledby="tab-wirtschaft" hidden>
         <span class="label">Schwerpunkte Wirtschaft</span>
         <!-- TODO: Text einfügen -->
         <ul class="bars">
@@ -29,7 +29,7 @@
           <li>Platzhalter Punkt 4</li>
         </ul>
       </section>
-      <section class="tabpanel" id="panel-wissenschaft" role="tabpanel" aria-labelledby="tab-wissenschaft" hidden>
+      <section class="tabpanel" id="panel-wissenschaft" style="--c-soft: #DCE8F5" role="tabpanel" aria-labelledby="tab-wissenschaft" hidden>
         <span class="label">Schwerpunkte Wissenschaft</span>
         <!-- TODO: Text einfügen -->
         <ul class="bars">
@@ -39,7 +39,7 @@
           <li>Platzhalter Punkt 4</li>
         </ul>
       </section>
-      <section class="tabpanel" id="panel-verwaltung" role="tabpanel" aria-labelledby="tab-verwaltung" hidden>
+      <section class="tabpanel" id="panel-verwaltung" style="--c-soft: #E8E4D6" role="tabpanel" aria-labelledby="tab-verwaltung" hidden>
         <span class="label">Schwerpunkte Verwaltung</span>
         <!-- TODO: Text einfügen -->
         <ul class="bars">
@@ -50,6 +50,6 @@
       </section>
     <a class="pill-outline" href="index.html">Zurück zum Start</a>
   </main>
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
